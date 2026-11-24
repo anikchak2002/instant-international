@@ -89,8 +89,8 @@ test('products without CAS number have cas === null in products list', () => {
     'Calcium Amino Acid Complex',
     'Copper Amino Acid Complex',
     'EDTA Diammonium – Liquid',
-    'EDTA Ferric Ammonium',
-    'EDTA NaFe Premix for Iron Fortification',
+    'EDTA Cobalt',
+    'Soya Isolates',
     'EDTA Tetra Ammonium',
     'EDTA Zinc Ammonium',
     'Ferrous Amino Acid Complex',
@@ -135,7 +135,7 @@ test('product row shows formula and available CAS below the name', () => {
   assert.equal(cardHtml.includes('cas-summary'), false);
   assert.ok(cardHtml.includes('View details'));
   assert.ok(cardHtml.includes('CAS No.</span> 637-12-7'));
-  assert.ok(cardHtml.includes('Formula</span> Al(C18H35O2)3'));
+  assert.ok(cardHtml.includes('Formula</span> Al(C₁₈H₃₅O₂)₃'));
   assert.ok(cardHtml.indexOf('product-title') < cardHtml.indexOf('Formula</span>'));
 });
 
@@ -299,8 +299,8 @@ test('formula search matches partial formulas and formulas followed by descripti
   for (const [query, expected] of [
     ['Cu', 'Copper Sulfate'],
     ['SO4', 'Copper Sulfate'],
-    ['CuCO3', 'Copper Carbonate'],
-    ['Cu2(OH)2CO3', 'Copper Carbonate'],
+    ['Cu2CO3', 'Copper Carbonate'],
+    ['Cu2CO3(OH)2', 'Copper Carbonate'],
     ['ses2', 'Selenium Sulfide'],
     ['C8H9NO2', 'Methyl 4-aminobenzoate'],
     ['cu so₄', 'Copper Sulfate'],
