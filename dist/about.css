@@ -273,3 +273,180 @@
  .about-page .about-prose p,.about-page .about-purpose-grid p,.about-page .about-purpose-grid p:first-of-type{font-size:18px;line-height:1.85}
  .about-page .about-prose>p:first-child{font-size:20px;line-height:1.8}
 }
+
+.about-page .about-summary {
+  padding-block: clamp(36px, 4vw, 60px);
+  text-align: center;
+}
+.about-summary h2 {
+  margin: 0 auto 16px;
+  color: #183e5a;
+  font: 400 clamp(32px, 4vw, 48px)/1.12 'Libre Caslon Display', Georgia, serif;
+  text-wrap: balance;
+}
+/* One shared measure keeps the paragraphs and lists on the same edges. */
+.about-summary > .container { max-width: 55rem; }
+.about-summary p {
+  margin: 0;
+  color: #405665;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.65;
+  text-align: justify;
+  text-align-last: start;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+.about-summary p + p { margin-top: 1em; }
+.about-summary strong em { font-weight: 700; font-style: italic; }
+.about-pointers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(14px, 3vw, 32px);
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+.about-pointers li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid #d1dfe4;
+  color: #285468;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.about-pointers li::before {
+  content: "";
+  flex: 0 0 6px;
+  height: 6px;
+  align-self: flex-start;
+  margin-top: .52em;
+  border-radius: 50%;
+  background: #ad8650;
+}
+
+/* Align the introduction with the reading column below. */
+.about-page .about-page-hero {
+  background: linear-gradient(115deg, #f8fbfd, #edf5f8 70%, #e4eff2);
+  border-bottom: 1px solid #d4e2e8;
+  padding-block: 20px clamp(36px, 4vw, 58px);
+}
+.about-page-hero .container { position: relative; }
+.about-page .about-page-hero .breadcrumb {
+  justify-content: flex-start;
+  color: #506777;
+  margin: 0 0 18px;
+}
+.about-page-hero .about-hero-copy {
+  max-width: 55rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.about-title-prefix {
+  display: block;
+  color: #38677b;
+  font: 700 .8125rem/1.4 Manrope, Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  margin-bottom: 8px;
+}
+.about-title-prefix::after {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 2px;
+  background: #bd904b;
+  margin: 8px auto 0;
+}
+.about-page .about-page-heading h1 {
+  color: #183e5a;
+  font-size: clamp(2.35rem, 4.8vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.about-page .about-hero-copy > p {
+  max-width: 59ch;
+  margin: 16px auto 0;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.65;
+  color: #405665;
+  text-wrap: balance;
+}
+.about-page .about-chemical-drawing {
+  top: 0;
+  right: -70px;
+  width: clamp(120px, 20vw, 300px);
+  color: #397994;
+  opacity: .12;
+  animation: none;
+}
+@media (max-width: 760px) {
+  .about-page .about-chemical-drawing { top: -56px; right: -48px; width: 118px; }
+}
+
+.about-page-hero { --formula-art: url('assets/water-structure.svg'); }
+.about-story { --formula-art: url('assets/ammonia-structure.svg'); }
+.about-business { --formula-art: url('assets/carbon-dioxide-structure.svg'); }
+.about-purpose { --formula-art: url('assets/ethanol-structure.svg'); }
+
+/* Chemistry watermarks fade toward the reading column. */
+:is(.about-page-hero, .about-summary) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --watermark-width: clamp(150px, 24vw, 360px);
+}
+:is(.about-page-hero, .about-summary)::before,
+:is(.about-page-hero, .about-summary)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  width: var(--watermark-width);
+  height: auto;
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+  opacity: .13;
+}
+:is(.about-page-hero, .about-summary)::before {
+  top: -2%;
+  left: -3%;
+  background-image: url('assets/about-bonds.svg');
+  background-position: left top;
+  background-size: contain;
+  transform: rotate(-12deg);
+  mask-image: linear-gradient(110deg, white 12%, transparent 94%);
+}
+:is(.about-page-hero, .about-summary)::after {
+  right: 0;
+  bottom: 0;
+  background-image: var(--formula-art), url('assets/about-bonds.svg');
+  background-size: 68% auto, 74% auto;
+  background-position: right 8px top 8%, right -25% bottom -55%;
+  mask-image: linear-gradient(265deg, white 12%, transparent 94%);
+}
+@media (max-width: 900px) {
+  :is(.about-page-hero, .about-summary) { --watermark-width: 126px; }
+  :is(.about-page-hero, .about-summary)::before,
+  :is(.about-page-hero, .about-summary)::after { opacity: .085; }
+}
+
+/* Alternate the corners so consecutive sections have distinct compositions. */
+.about-story.about-summary::before,
+.about-page-hero::before {
+  top: auto;
+  bottom: -3%;
+}
+.about-story.about-summary::after,
+.about-business.about-summary::after {
+  top: 3%;
+  bottom: auto;
+  background-image: var(--formula-art);
+  background-position: right 8px top;
+  background-size: 82% auto;
+}
+.about-business.about-summary::before { top: 14%; }

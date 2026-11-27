@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 105" fill="none">
+  <g fill="#35617a" font-family="Arial, sans-serif" font-size="19">
+    <text x="30" y="40">O</text>
+    <text x="91" y="40">C</text>
+    <text x="153" y="40">O</text>
+    <text x="88" y="94">CO₂</text>
+  </g>
+  <path d="M50 30h35 M50 37h35 M112 30h35 M112 37h35" stroke="#558199" stroke-width="2" stroke-linecap="round"/>
+  <path d="M60 88h20" stroke="#ba8b4b" stroke-width="2"/>
+</svg>
