@@ -308,3 +308,54 @@
   }
   .home-page #about.section { padding-top: max(58px, 6vw); }
 }
+
+/* Small corner illustrations frame the section headings. */
+.home-page .why-choose::before,
+.home-page .industries::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: clamp(120px, 17vw, 250px);
+  height: 95px;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  pointer-events: none;
+}
+.home-page .why-choose::before {
+  left: 0;
+  background-image: url('assets/about-bonds.svg');
+  background-position: left 42%;
+  opacity: .25;
+  mask-image: linear-gradient(to bottom, white 40%, transparent);
+}
+.home-page .industries::after {
+  right: 0;
+  background-image: url('assets/industry-routes.svg');
+  background-position: right top;
+  opacity: .35;
+  transform: scaleX(-1);
+  mask-image: linear-gradient(to right, white 40%, transparent);
+}
+@media (max-width: 760px) {
+  .home-page .why-choose::before,
+  .home-page .industries::after {
+    width: 100px;
+    height: 40px;
+  }
+}
+
+.home-page #about .about-copy > p,
+.home-page .business .business-copy > p {
+  text-align: justify;
+  text-align-last: start;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  line-height: 1.65;
+}
+@media (max-width: 760px) {
+  .home-page #about .about-copy > p,
+  .home-page .business .business-copy > p {
+    font-size: 1.0625rem;
+    margin-inline: 0;
+  }
+}
