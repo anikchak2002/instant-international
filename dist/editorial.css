@@ -46,3 +46,265 @@
 /* Section headings stand on their own without numbered labels. */
 .about-section-label h2{margin-top:0}
 @media(max-width:760px){.home-page .industry-list{grid-template-columns:1fr}}
+
+/* Brochure-inspired industry gallery: circular imagery with labels below. */
+.home-page .industries{background:linear-gradient(180deg,#fff 0%,#f7fbfe 100%);padding:76px 0 84px}
+.home-page .industries:before{display:none}
+.industries-heading{display:flex;align-items:center;gap:24px;justify-content:center}
+.industries-heading:before,.industries-heading:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#b9ccdc)}
+.industries-heading:after{transform:rotate(180deg)}
+.home-page .industries-heading h2{font-family:'Manrope','Inter',Arial,sans-serif;font-size:clamp(24px,2.5vw,32px);font-weight:700;line-height:1.25;letter-spacing:-.035em;color:#fff;background:#0e4175;border-radius:40px;padding:12px 38px;margin:0;text-align:center}
+.industries-description{text-align:center;max-width:660px;margin:22px auto 42px;color:#526578;font-size:16px;line-height:1.75}
+.industry-gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:38px 20px;list-style:none;margin:0;padding:0}
+.industry-item{grid-column:span 2;text-align:center;min-width:0}
+.industry-item:nth-child(7){grid-column:2 / span 2}
+.industry-image{display:block;width:120px;height:120px;border-radius:50%;margin:0 auto 18px;background-image:url('assets/industry-atlas.png');background-size:400% 400%;background-repeat:no-repeat;background-color:white;border:4px solid #fff;outline:1px solid #b6cfdf;box-shadow:0 3px 14px #174f7b0a;position:relative}
+.industry-image:after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid transparent;border-top-color:#e3a149;border-left-color:#e3a149;transform:rotate(-30deg)}
+.home-page .industry-item h3{font-family:'Manrope','Inter',Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.45;letter-spacing:-.025em;color:#164574;margin:0 auto;max-width:205px}
+@media(max-width:1100px){.industry-gallery{gap:32px 16px}.industry-image{width:104px;height:104px}.home-page .industry-item h3{font-size:15px}}
+@media(max-width:900px){.industry-gallery{grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 24px}.industry-item:nth-child(7){grid-column:span 2}.industry-item:nth-child(10){grid-column:2 / span 2}.industry-image{width:120px;height:120px}.home-page .industry-item h3{font-size:16px}}
+@media(max-width:600px){.home-page .industries{padding:56px 0}.industries-heading{gap:10px}.home-page .industries-heading h2{font-size:23px;padding:12px 22px}.industries-description{margin:20px auto 32px}.industry-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.industry-item,.industry-item:nth-child(7),.industry-item:nth-child(10){grid-column:auto}.industry-item:last-child{grid-column:1 / -1;max-width:190px;justify-self:center}.industry-image{width:112px;height:112px}.home-page .industry-item h3{font-size:15px}}
+.industry-image-1{background-position:0.000000% 0.000000%}
+.industry-image-2{background-position:33.333333% 0.000000%}
+.industry-image-3{background-position:66.666667% 0.000000%}
+.industry-image-4{background-position:100.000000% 0.000000%}
+.industry-image-5{background-position:0.000000% 33.333333%}
+.industry-image-6{background-position:33.333333% 33.333333%}
+.industry-image-7{background-position:66.666667% 33.333333%}
+.industry-image-8{background-position:100.000000% 33.333333%}
+.industry-image-9{background-position:0.000000% 66.666667%}
+.industry-image-10{background-position:33.333333% 66.666667%}
+.industry-image-11{background-position:66.666667% 66.666667%}
+
+.chemical-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f4f9fc;
+  color: #143e65;
+}
+.chemical-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+}
+.chemical-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #f7fbfdf5 0%, #f7fbfdef 30%, #f7fbfd99 46%, transparent 62%);
+}
+.chemical-hero-inner {
+  display: flex;
+  align-items: center;
+  min-height: clamp(520px, 41vw, 740px);
+  padding-block: 64px;
+}
+.chemical-hero-copy { position: relative; width: min(54%, 680px); }
+.chemical-hero-brand {
+  margin: 24px 0;
+  color: #2f6482;
+  font: 700 0.875rem/1.4 'Manrope', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+.chemical-hero h1 {
+  margin: 0;
+  font: 700 clamp(2rem, 3.9vw, 3.85rem)/1.08 'Manrope', Arial, sans-serif;
+  letter-spacing: -.035em;
+  color: #123d65;
+}
+.chemical-hero h1 em { display: block; color: #885a27; font-style: normal; font-weight: inherit; }
+.hero-bond-sketch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(56%, 740px);
+  color: #276988;
+  opacity: .17;
+  pointer-events: none;
+}
+.chemical-hero-brand::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  margin-right: 12px;
+  vertical-align: middle;
+  background: #b27e39;
+}
+.chemical-hero-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 530px;
+  margin: 28px 0 0;
+  padding: 18px 0 0;
+  list-style: none;
+  border-top: 1px solid #b9cdda;
+  color: #345873;
+  font: 600 .875rem/1.4 'Manrope', Arial, sans-serif;
+}
+.chemical-hero-facts strong {
+  display: block;
+  color: #163f66;
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+}
+.chemical-hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.chemical-hero-links a {
+  padding: 12px 0;
+  color: #174d72;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.chemical-hero-links a:first-child {
+  padding: 14px 22px;
+  border-radius: 6px;
+  background: #14537c;
+  color: white;
+  text-decoration: none;
+}
+.chemical-hero-links a:hover { color: #086a98; }
+.chemical-hero-links a:first-child:hover { background: #0c4269; color: white; }
+@media (max-width: 760px) {
+  .chemical-hero {
+    background: linear-gradient(145deg, #174e75, #193f63 68%, #204f72);
+  }
+  .chemical-hero-art {
+    inset: 0 0 auto auto;
+    width: 100%;
+    height: clamp(160px, 47vw, 270px);
+    object-position: right 44%;
+    mask-image: linear-gradient(to bottom, white 42%, transparent);
+  }
+  .chemical-hero::before {
+    background: linear-gradient(90deg, #174e75 0%, #174e75e8 22%, transparent 80%);
+  }
+  .chemical-hero-inner {
+    min-height: auto;
+    padding-block: clamp(96px, 29vw, 170px) 26px;
+  }
+  .chemical-hero-copy { width: 100%; }
+  .hero-bond-sketch {
+    top: auto;
+    bottom: 20%;
+    left: 12%;
+    width: 100%;
+    color: #d9ecf5;
+    opacity: .08;
+  }
+  .chemical-hero h1 {
+    color: white;
+    max-width: 15ch;
+    font-size: clamp(2.45rem, 10vw, 3.6rem);
+    line-height: 1.03;
+  }
+  .chemical-hero h1 em {
+    width: max-content;
+    max-width: calc(100vw - 40px);
+    margin-top: 6px;
+    color: #f3cb85;
+    font-size: .86em;
+  }
+  .chemical-hero-brand {
+    margin: 20px 0 16px;
+    color: #e4eff5;
+    font-size: .75rem;
+    letter-spacing: .1em;
+  }
+  .chemical-hero-brand::before { width: 20px; background: #eac079; }
+  .chemical-hero-links { gap: 6px 20px; }
+  .chemical-hero-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    color: white;
+    font-size: .9375rem;
+  }
+  .chemical-hero-links a:first-child {
+    padding: 12px 20px;
+    border-radius: 24px;
+    background: #efc77e;
+    color: #143d5e;
+  }
+  .chemical-hero-links a:hover { color: #f3cb85; }
+  .chemical-hero-links a:first-child:hover { background: #ffdb99; color: #143d5e; }
+  .chemical-hero-links a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+  .chemical-hero-facts {
+    margin-top: 22px;
+    padding-top: 16px;
+    gap: 10px;
+    color: #dbe9f2;
+    border-color: #81a0b5;
+  }
+  .chemical-hero-facts strong {
+    margin-bottom: 4px;
+    color: white;
+    line-height: 1.15;
+  }
+}
+
+.home-page .about-introduction .about-copy {
+  max-width: 78ch;
+  margin-inline: auto;
+}
+.trade-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-areas: "heading image" "copy image";
+  column-gap: clamp(32px, 5vw, 80px);
+  align-content: center;
+}
+.trade-story .business-heading { grid-area: heading; margin: 0; }
+.trade-story .business-copy { grid-area: copy; }
+.trade-photo {
+  grid-area: image;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+}
+@media (max-width: 800px) {
+  .trade-story {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "image" "copy";
+  }
+  .trade-photo { aspect-ratio: 16 / 9; margin-bottom: 24px; }
+}
+
+/* Keep the bond drawings in the margins of the introduction. */
+.home-page #about {
+  position: relative;
+  overflow: hidden;
+}
+.home-page #about::before,
+.home-page #about::after {
+  content: "";
+  position: absolute;
+  width: clamp(0px, calc((100% - 78ch) / 2 - 24px), 275px);
+  aspect-ratio: 260 / 300;
+  background: url('assets/about-bonds.svg') left center / contain no-repeat;
+  opacity: .45;
+  pointer-events: none;
+}
+.home-page #about::before { left: 0; top: 8%; }
+.home-page #about::after { right: 0; bottom: 3%; transform: rotate(180deg); }
+@media (max-width: 900px) {
+  .home-page #about::before { display: none; }
+  .home-page #about::after {
+    top: -14px;
+    bottom: auto;
+    width: 104px;
+    height: 58px;
+    background-size: 104px auto;
+    opacity: .34;
+  }
+  .home-page #about.section { padding-top: max(58px, 6vw); }
+}
