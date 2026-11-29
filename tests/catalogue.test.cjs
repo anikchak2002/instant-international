@@ -261,14 +261,15 @@ test('catalogue lists every product alphabetically with one heading per initial'
 });
 
 test('search matches name prefixes, ignores case and whitespace, and handles no results', () => {
-  const { elements } = setupEnvironment();
+  const { elements, sandbox } = setupEnvironment();
   const search = elements.get('#product-search');
   for (const query of ['A', ' al', 'SOD']) {
     search.value = query;
     search.listeners.input();
     const names = [...elements.get('#product-grid').innerHTML.matchAll(/class="product-title">([^<]+)</g)].map(m => m[1]);
     assert.ok(names.length > 0);
-    assert.ok(names.every(name => name.toLowerCase().startsWith(query.trim().toLowerCase())));
+    const prefixMatches = sandbox.window.PRODUCTS.filter(p => p.name.toLowerCase().startsWith(query.trim().toLowerCase()));
+    assert.ok(prefixMatches.every(p => names.includes(p.name)));
   }
   search.value = 'zzzzzz'; search.listeners.input();
   assert.match(elements.get('#product-grid').innerHTML, /No products found/);
@@ -310,4 +311,20 @@ test('formula search matches partial formulas and formulas followed by descripti
     search.listeners.input();
     assert.ok(elements.get('#product-grid').innerHTML.includes(expected), query);
   }
+});
+
+test('finds bracketed names, separate abbreviations, and multiword use cases', () => {
+  const { elements } = setupEnvironment();
+  const search = elements.get('#product-search');
+  for (const [query, expected] of [
+    [' (bKc) ', 'Benzalkonium Chloride (BKC)'],
+    ['SB', 'Sodium Benzoate'],
+    ['surface cleaners', 'Benzalkonium Chloride (BKC)'],
+    ['water treatment', 'Benzalkonium Chloride (BKC)']
+  ]) {
+    search.value = query;
+    search.listeners.input();
+    assert.ok(elements.get('#product-grid').innerHTML.includes(expected), query);
+  }
+  assert.ok(!elements.get('#product-grid').innerHTML.includes('Sodium Benzoate'));
 });

@@ -15,6 +15,11 @@
       .filter(token => /[A-Z]/.test(token) && /^(?:[A-Z][a-z]?|[0-9()[\]·.•⋅+−-]|n)+$/.test(token))
       .map(normalizeFormula)
   ]));
+  const words = value => String(value || '').normalize('NFKC').toLowerCase().match(/[a-z0-9]+/g) || [];
+  const keywords = new Map(products.map(product => [
+    product.id,
+    words([product.name, product.chemicalName, product.abbreviation, product.applications].join(' '))
+  ]));
   search.value = query;
 
   function updateURL() {
@@ -28,7 +33,10 @@
     const prefix = query.toLocaleLowerCase().trim();
     // NFKC lets visitors type ordinary digits for formulas printed with subscripts.
     const formulaQuery = normalizeFormula(prefix);
+    const terms = words(prefix);
+    const searchKeywords = formulaQuery.length >= 2 && terms.length > 0 && !/^[\d-]+$/.test(prefix);
     const visible = products.filter(p => p.name.toLocaleLowerCase().startsWith(prefix) ||
+      (searchKeywords && terms.every(term => keywords.get(p.id).some(word => word.startsWith(term)))) ||
       (formulaQuery.length > 1 && formulaIndex.get(p.id).some(formula => formula.includes(formulaQuery))) ||
       (/^\d/.test(prefix) && hasCas(p) && p.cas.match(/\d{2,7}-\d{2}-\d/g)?.some(cas => cas.startsWith(prefix))));
     visible.sort((a, b) => a.name.localeCompare(b.name, 'en', {sensitivity:'base'}));
@@ -48,7 +56,7 @@
       const cas = hasCas(p) ? `<p class="product-meta product-cas"><span>CAS No.</span> ${escape(p.cas)}</p>` : '';
       return `${heading}<article class="product-card" data-product="${p.id}"><div class="product-summary"><h3 class="product-title">${escape(p.name)}</h3>${formula}${cas}</div><button class="product-detail-button" data-product="${p.id}" aria-label="View details and enquire about ${escape(p.name)}"><span>View details</span><span class="btn-arrow" aria-hidden="true">↗</span></button></article>`;
     }).join('');
-    if (!visible.length) grid.innerHTML = `<div class="empty-state"><span aria-hidden="true">⌕</span><h2>No products found.</h2><p>Try the beginning of a chemical name, a chemical formula or a CAS number.</p><button class="button button-navy" id="clear-search">Clear search <span aria-hidden="true">↗</span></button></div>`;
+    if (!visible.length) grid.innerHTML = `<div class="empty-state"><span aria-hidden="true">⌕</span><h2>No products found.</h2><p>Try a name, abbreviation, formula, CAS number or application.</p><button class="button button-navy" id="clear-search">Clear search <span aria-hidden="true">↗</span></button></div>`;
     updateURL();
   }
 
@@ -60,8 +68,9 @@
   });
   function openProduct(product) {
     if (!product) return;
+    const usesRow = product.applications ? `<div><dt>Applications / uses</dt><dd>${escape(product.applications)}</dd></div>` : '';
     const casRow = hasCas(product) ? `<div><dt>CAS number</dt><dd>${escape(product.cas)}</dd></div>` : '';
-    document.querySelector('#dialog-content').innerHTML = `<div class="specifications"><h2 id="dialog-title">${escape(product.name)}</h2><dl class="product-data"><div><dt>Chemical name</dt><dd>${escape(product.chemicalName)}</dd></div><div><dt>Chemical formula</dt><dd>${escape(product.formula || 'Confirm with our team')}</dd></div>${casRow}${product.abbreviation ? `<div><dt>Short name</dt><dd>${escape(product.abbreviation)}</dd></div>` : ''}</dl><p class="product-notes">Please confirm the required grade, specification and suitability for your intended application.</p></div><form class="enquiry-form"><h3>Product enquiry</h3><div class="enquiry-fields"><label>Your name / company *<input name="name" autocomplete="organization" placeholder="Name or company" required maxlength="150"></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="200"></label><label>Quantity & grade<input name="quantity" placeholder="e.g. 500 kg, required grade" maxlength="250"></label><label>Delivery location<input name="location" autocomplete="address-level2" placeholder="City, country" maxlength="200"></label><label>Application & additional details<textarea name="details" placeholder="Tell us about your application and specification…" maxlength="2000"></textarea></label></div><div class="enquiry-actions"><button type="submit" class="button button-navy" data-channel="email">Open email enquiry <span aria-hidden="true">↗</span></button><button type="submit" class="button button-outline" data-channel="whatsapp">Open WhatsApp <span aria-hidden="true">↗</span></button></div><p class="enquiry-note">Opens your email app or WhatsApp with a prepared message. Review and send it there. This website does not store your enquiry.</p><div class="external-status" role="status" aria-live="polite"></div></form>`;
+    document.querySelector('#dialog-content').innerHTML = `<div class="specifications"><h2 id="dialog-title">${escape(product.name)}</h2><dl class="product-data"><div><dt>Chemical name</dt><dd>${escape(product.chemicalName)}</dd></div><div><dt>Chemical formula</dt><dd>${escape(product.formula || 'Confirm with our team')}</dd></div>${casRow}${product.abbreviation ? `<div><dt>Short name</dt><dd>${escape(product.abbreviation)}</dd></div>` : ''}${usesRow}</dl><p class="product-notes">Please confirm the required grade, specification and suitability for your intended application.</p></div><form class="enquiry-form"><h3>Product enquiry</h3><div class="enquiry-fields"><label>Your name / company *<input name="name" autocomplete="organization" placeholder="Name or company" required maxlength="150"></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="200"></label><label>Quantity & grade<input name="quantity" placeholder="e.g. 500 kg, required grade" maxlength="250"></label><label>Delivery location<input name="location" autocomplete="address-level2" placeholder="City, country" maxlength="200"></label><label>Application & additional details<textarea name="details" placeholder="Tell us about your application and specification…" maxlength="2000"></textarea></label></div><div class="enquiry-actions"><button type="submit" class="button button-navy" data-channel="email">Open email enquiry <span aria-hidden="true">↗</span></button><button type="submit" class="button button-outline" data-channel="whatsapp">Open WhatsApp <span aria-hidden="true">↗</span></button></div><p class="enquiry-note">Opens your email app or WhatsApp with a prepared message. Review and send it there. This website does not store your enquiry.</p><div class="external-status" role="status" aria-live="polite"></div></form>`;
     document.querySelector('.enquiry-form').addEventListener('submit', event => {
       event.preventDefault();
       const data = new FormData(event.target);

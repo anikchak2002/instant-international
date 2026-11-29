@@ -629,3 +629,29 @@ h1,h2,h3{font-weight:700}
   .footer-utility { float: none; }
   .footer .footer-bottom { margin-right: 0; }
 }
+
+/* Shared contact action in the desktop navigation and mobile menu. */
+.main-nav > a.nav-contact {
+  min-height: 46px;
+  padding: 8px 14px 8px 18px;
+  gap: 12px;
+  border: 1px solid #184b68;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #163d5b, #205d76);
+  font-weight: 650;
+}
+.main-nav > a.nav-contact > span {
+  width: auto;
+  height: 22px;
+  padding-left: 10px;
+  border-radius: 0;
+  border-left: 1px solid #ffffff45;
+  background: transparent;
+  color: #f5cf87;
+  line-height: 1;
+}
+.main-nav > a.nav-contact:hover { background: #144760; }
+.main-nav > a.nav-contact:focus-visible { outline: 3px solid #b98c42; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .main-nav > a.nav-contact { width: 100%; justify-content: space-between; margin-inline: 0; }
+}
